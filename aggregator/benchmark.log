@@ -1,0 +1,36 @@
+﻿=== Benchmark run: 2026-06-08 21:14:07 ===
+Input file: C:\Test\ad_data.csv
+Input size: 0.972 GB
+JVM: openjdk version "17.0.15" 2025-04-15
+JVM flags: default (no -Xmx override)
+
+--- Program stdout ---
+Processed 50 campaigns from C:\Test\ad_data.csv
+Wrote: C:\Test\aggregator\results\top10_ctr.csv
+Wrote: C:\Test\aggregator\results\top10_cpa.csv
+
+--- Program stderr ---
+
+--- Measured results ---
+Elapsed wall-clock time: 00:00:11.3696848
+Peak working set (RSS): 253.96 MB (266293248 bytes)
+Exit code: 0
+
+=== Benchmark run (constrained heap): 2026-06-08 21:15:29 ===
+Input file: C:\Test\ad_data.csv
+Input size: 0.972 GB
+JVM flags: -Xmx128m (constrained heap, to demonstrate streaming keeps memory bounded)
+
+--- Program stdout ---
+Processed 50 campaigns from C:\Test\ad_data.csv
+Wrote: C:\Test\aggregator\results_constrained\top10_ctr.csv
+Wrote: C:\Test\aggregator\results_constrained\top10_cpa.csv
+
+--- Program stderr ---
+
+--- Measured results ---
+Elapsed wall-clock time: 00:00:10.9279317
+Peak working set (RSS): 134.54 MB (141070336 bytes)
+Exit code: 0
+Output identical to default-heap run (top10_ctr.csv): True
+Output identical to default-heap run (top10_cpa.csv): True
